@@ -251,7 +251,7 @@ function build() {
     pass(main, cam, [0, 1, 2]);
     let src = main; blooms.forEach((b, i) => { mDown.uniforms.tA.value = src.texture; mDown.uniforms.uPx.value.set(.5 / b.width, .5 / b.height); mDown.uniforms.uFirst.value = +(i === 0); fs(mDown, b); src = b; });
     for (let i = blooms.length - 1; i > 0; i--) { const b = blooms[i]; mUp.uniforms.tA.value = b.texture; mUp.uniforms.uPx.value.set(1 / b.width, 1 / b.height); fs(mUp, blooms[i - 1]); }
-    const sun = mFinal.uniforms.uRay; sun.value = dawn ? .34 : inCave ? .6 + beat * .4 : 0;
+    const sun = mFinal.uniforms.uRay; sun.value = dawn ? .15 : inCave ? .6 + beat * .4 : 0;
     if (sun.value) { v1.copy(cam.position); if (dawn) v1.add(v2.set(0, 52, -998)); else v1.z -= 90; v1.project(cam); mRay.uniforms.uS.value.set(v1.x * .5 + .5, v1.y * .5 + .5); fs(mRay, rayT); }
     fs(mFinal, null);
     if (ticks === 2) document.body.classList.add('live');

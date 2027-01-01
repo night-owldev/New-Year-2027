@@ -34,8 +34,8 @@ void main(){float az=(vUv.x-.5)*3.14159265,el=vUv.y*vUv.y*1.5707963;
  float s=max(dot(d,SUN),0.);
  vec3 a=mix(vec3(.92,.34,.19),vec3(.44,.17,.215),smoothstep(0.,.13,d.y));
  a=mix(a,vec3(.065,.12,.18),smoothstep(.07,.24,d.y));a=mix(a,vec3(.02,.07,.115),smoothstep(.22,.7,d.y));
- a*=mix(.42,1.,pow(s,5.));
- a+=vec3(1.,.42,.2)*pow(s,60.)*.22+vec3(1.,.6,.34)*pow(s,900.)*.9;
+ a*=mix(.36,.68,pow(s,5.));
+ a+=vec3(1.,.38,.16)*pow(s,60.)*.1+vec3(1.,.5,.24)*pow(s,900.)*.3;
  float cl=smoothstep(.48,.78,fbm(vec3(az*3.,d.y*26.,uTime*.012)));
  a=mix(a,vec3(.95,.34,.24)*(.3+.8*pow(s,7.)),cl*.55*smoothstep(.03,.1,d.y)*smoothstep(.42,.16,d.y));
  gl_FragColor=vec4(mix(n,a,uDawn),1.);}`;
@@ -46,7 +46,7 @@ const DOME = LIB + `varying vec3 vW,vN,vL;void main(){vec3 d=normalize(vW-camera
  c+=st*vec3(.8,.95,1.)*1.6*(1.-uDawn)*(1.-uCave)*smoothstep(.02,.2,d.y);
  float q=uTime/4.5,f=fract(q);vec3 h=h3(vec3(floor(q),2.,3.));vec2 e=vec2(atan(d.x,-d.z),asin(d.y)),w=normalize(vec2(h.z>.5?.9:-.9,-.3));vec2 o=e-vec2((h.x-.5)*.7,.24+.1*h.y)-w*f*1.3;
  float al=-dot(o,w),pr=abs(o.x*w.y-o.y*w.x);c+=vec3(.8,1.,1.)*3.*(1.-uCave)*(1.-uDawn)*step(f,.3)*sin(min(f/.3,1.)*3.14)*step(0.,al)*exp(-al*26.)*smoothstep(.0016,0.,pr);
- float s=dot(d,SUN);c+=uDawn*vec3(4.5,2.5,1.35)*smoothstep(.99945,.99962,s);
+ float s=dot(d,SUN);c+=uDawn*vec3(1.5,.85,.42)*smoothstep(.99945,.99962,s);
  gl_FragColor=vec4(c,1.);}`;
 const PEAK = LIB + `varying vec3 vW,vN,vL;void main(){vec3 N=normalize(vN);N=normalize(N+(vec3(ns(vW*.35),ns(vW*.35+5.),ns(vW*.35+9.))-.5)*.9+(vec3(ns(vW*1.3),ns(vW*1.3+5.),ns(vW*1.3+9.))-.5)*.35);
  vec3 d=vW-cameraPosition;float z=length(d);d/=z;
@@ -80,7 +80,7 @@ vec3 rangoli(vec2 q){float r=length(q);vec3 c=vec3(0.);if(r>10.)return c;float a
  vec3 c=mix(deep,r,f)+uFlashC*.012;
  float sn=smoothstep(.5,.68,fbm(vec3(p*vec2(.07,.13),6.))+.1*ns(vec3(p*1.6,0.))+.12*smoothstep(20.,60.,abs(p.x)));
  vec2 gp=p*13.;vec3 gr=h3(vec3(floor(gp),5.));float gl=step(.965,gr.z)*(1.-smoothstep(.04,.16,length(fract(gp)-.2-.6*gr.xy)))*far*(.35+.65*pow(.5+.5*sin(uTime*(.8+2.*gr.x)+gr.y*40.),3.));
- vec3 sc=amb*(.75+.5*ns(vec3(p*.8,3.)))+uDawn*vec3(.75,.3,.16)*pow(max(dot(normalize(d),SUN),0.),14.)+uFlashC*.05+gl*amb*3.;
+ vec3 sc=amb*(.75+.5*ns(vec3(p*.8,3.)))+uDawn*vec3(.4,.16,.09)*pow(max(dot(normalize(d),SUN),0.),14.)+uFlashC*.05+gl*amb*3.;
  c=mix(c,sc,sn*.85);
  c+=rangoli(p-vec2(0.,6.))*mix(.5,.42,uDawn);
  c=mix(c,haze(d),1.-exp(-z*.0045));
@@ -208,7 +208,7 @@ void main(){vec2 uv=vUv,c=uv-.5;vec3 tr=texture2D(tTrail,uv).rgb;
   ice=uFrostC*(.5+.22*e+.3*e2+.9*fe+.4*(v1.x-.3));uv+=(vec2(e,e2)-.4)*.05*cov;}
  uv-=tr.xy*.05;float ab=.0011+length(c)*length(c)*.005+tr.z*.006;vec2 k=c*ab*2.;
  vec3 o=vec3(texture2D(tMain,uv+k).r,texture2D(tMain,uv).g,texture2D(tMain,uv-k).b);
- o+=texture2D(tBloom,uv).rgb*(.42+.1*uBeat)+texture2D(tRay,uv).rgb*uRay;o+=tr.z*vec3(.012,.03,.032);
+ o+=texture2D(tBloom,uv).rgb*(mix(.42,.24,uDawn)+.1*uBeat)+texture2D(tRay,uv).rgb*uRay;o+=tr.z*vec3(.012,.03,.032);
  o=mix(o,ice,cov*.96);
  o*=1.-.75*pow(length(c*vec2(.95,1.05)),2.4);
  o*=1.25;float pv=mix(.34,.30,uCave);o=pv*pow(max(o,0.)/pv,vec3(mix(1.38,1.3,uDawn)));o=(o*(2.51*o+.03))/(o*(2.43*o+.59)+.14);o=pow(clamp(o,0.,1.),vec3(1./2.2));
