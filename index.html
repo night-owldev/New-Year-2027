@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First light 2027</title>
+<meta name="author" content="Suryansh Niranjan">
+<meta name="description" content="Happy New Year 2027: a journey from the first midnight to the first sunrise.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@125,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header>
+  <a href="#top">First light</a>
+  <a class="opt" href="#wishes">Wishes</a>
+  <a href="#greet">Your greeting</a>
+  <button id="sound" type="button" aria-pressed="false">Play music</button>
+</header>
+<main>
+  <section id="top"><div class="pin"><div class="fade">
+    <h1 id="head">Happy New Year</h1><b id="count" aria-hidden="true" hidden>3</b>
+    <div><p id="sub">It is 2027. Tap the sky for music and fireworks, then scroll to step through the zero.</p><button id="again" type="button" hidden>Replay midnight</button></div>
+  </div></div></section>
+  <section id="wishes" aria-label="Four wishes for 2027">
+    <article><div class="pin"><div class="fade"><h2>Good health</h2><p>May your body be strong, your sleep be deep, and the people you love be well.</p></div></div></article>
+    <article><div class="pin"><div class="fade"><h2>Peace</h2><p>May your home be calm, your mind be quiet, and old arguments finally melt.</p></div></div></article>
+    <article><div class="pin"><div class="fade"><h2>Growth</h2><p>May the small thing you plant this winter be taller than you by December.</p></div></div></article>
+    <article><div class="pin"><div class="fade"><h2>Joy</h2><p>May you laugh until it hurts, often, and with people who started it.</p></div></div></article>
+  </section>
+  <section id="greet"><div class="pin"><div class="fade">
+    <div><h2>Best wishes, everyone</h2><p>The first sunrise of the year belongs to all of us. Whatever last year froze, may this one thaw it.</p></div>
+    <form id="form" autocomplete="off">
+      <label for="who">Type a name and the sparks will spell it</label>
+      <input id="who" name="who" maxlength="18" placeholder="A friend, a family, a team">
+      <button type="submit">Write it</button>
+      <button type="button" id="fire">Fireworks</button>
+      <button type="button" id="lamp">Send a lantern</button>
+    </form>
+    <small id="said" role="status">Made for everyone, 1 January 2027.</small>
+  </div></div></section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.159.0/three.min.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/shaders.js"></script>
+<script src="js/world.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
