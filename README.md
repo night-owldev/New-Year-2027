@@ -10,6 +10,8 @@
   <img alt="No build step" src="https://img.shields.io/badge/build_step-none-e2571d?style=for-the-badge">
 </p>
 
+<h3 align="center"><a href="https://new-year-2027-nine-psi.vercel.app">Open the live website</a></h3>
+
 ## Turn it around
 
 This is a live 3D model. **Drag to rotate it, scroll to zoom.**
